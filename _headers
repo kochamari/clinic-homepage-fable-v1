@@ -1,5 +1,5 @@
 /JS/news-data.js
-  Cache-Control: no-cache
+  Cache-Control: private, no-store, max-age=0
 
 /clinic-extensions/staff/updates.xml
   Content-Type: application/xml; charset=utf-8
