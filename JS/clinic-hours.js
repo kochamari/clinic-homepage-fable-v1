@@ -494,13 +494,24 @@ const clinicSchedule = {
         table.querySelectorAll('.is-today-col, .is-closed-today').forEach(function (cell) {
             cell.classList.remove('is-today-col', 'is-closed-today');
         });
-        table.querySelectorAll('.today-badge').forEach(function (badge) { badge.remove(); });
+        table.querySelectorAll('.today-badge, .today-closure').forEach(function (node) { node.remove(); });
 
         const now = nowInTokyo();
         if (!dateIsCovered(now)) return;
         // 表の列は 0=見出し, 1=月 … 6=土, 7=日祝
         const col = now.getUTCDay() === 0 ? 7 : now.getUTCDay();
         const isClosed = sessionsOf(now).length === 0;
+
+        // 通常の受付欄に「今日」を付けると、臨時休診・祝日でも受付中に見えてしまう。
+        if (isClosed && clinicSchedule.weekly[now.getUTCDay()].length) {
+            const caption = table.createCaption();
+            caption.className = 'today-closure';
+            const notice = document.createElement('strong');
+            notice.className = 'clinic-status is-closed';
+            notice.textContent = '本日' + displayDate(now) + 'は休診です';
+            caption.appendChild(notice);
+            return;
+        }
 
         table.querySelectorAll('tr').forEach(function (row) {
             const cell = row.children[col];
